@@ -2,8 +2,8 @@ package com.example.sum2.domain
 
 import androidx.lifecycle.LiveData
 
-class GetShopListUseCase {
+class GetShopListUseCase (private val shopListRepository: ShopListRepository){
     fun getShopList(): LiveData<List<ShopItem>>{
-        TODO()
+        return shopListRepository.getShopList()
     }
 }

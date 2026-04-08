@@ -5,10 +5,17 @@ import androidx.lifecycle.MutableLiveData
 import com.example.sum2.domain.ShopItem
 import com.example.sum2.domain.ShopListRepository
 
-class ShopListRepositoryImpl : ShopListRepository {
-    private val shopList = mutableSetOf<ShopItem>()
+object ShopListRepositoryImpl : ShopListRepository {
+    private val shopList = sortedSetOf<ShopItem>({o1,o2->o1.id.compareTo(o2.id)})
     private val shopListLD = MutableLiveData<List<ShopItem>>()
     private var autoincrement = 0
+
+    init {
+        for (i in 0..1000){
+            val item = ShopItem("ShopItem ",true,i)
+            addShopItem(item)
+        }
+    }
 
     override fun addShopItem(shopItem: ShopItem) {
         if (shopItem.id == ShopItem.UNDEFINED_ID) {
@@ -37,7 +44,7 @@ class ShopListRepositoryImpl : ShopListRepository {
         )
     }
 
-    override fun getShopList(shopItem: ShopItem): LiveData<List<ShopItem>> {
+    override fun getShopList(): LiveData<List<ShopItem>> {
         return shopListLD
     }
 

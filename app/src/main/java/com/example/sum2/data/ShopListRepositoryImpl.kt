@@ -12,7 +12,7 @@ object ShopListRepositoryImpl : ShopListRepository {
 
     init {
         for (i in 0..1000){
-            val item = ShopItem("ShopItem ",true,i)
+            val item = ShopItem("ShopItem ",i,true)
             addShopItem(item)
         }
     }

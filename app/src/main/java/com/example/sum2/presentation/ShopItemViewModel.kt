@@ -58,8 +58,6 @@ class ShopItemViewModel : ViewModel() {
                 editeShopItemUseCase.editeShopItem(item)
                 finishWork()
             }
-
-
         }
     }
 

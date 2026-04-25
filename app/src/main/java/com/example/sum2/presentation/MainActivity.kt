@@ -1,5 +1,6 @@
 package com.example.sum2.presentation
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.enableEdgeToEdge
@@ -10,6 +11,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.DefaultItemAnimator
 import com.example.sum2.R
 import com.example.sum2.databinding.ActivityMainBinding
+import com.example.sum2.presentation.ShopItemActivity.Companion.newIntentAddItem
+import com.example.sum2.presentation.ShopItemActivity.Companion.newIntentEditItem
 
 class MainActivity : AppCompatActivity() {
 
@@ -24,6 +27,8 @@ class MainActivity : AppCompatActivity() {
         setupRecyclerView()
         observeViewModel()
         setupWindowInsets()
+        setupClickListener()
+        buttonAdd()
     }
 
 
@@ -32,6 +37,13 @@ class MainActivity : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+    }
+
+    private fun buttonAdd() {
+        binding.addShopItem.setOnClickListener {
+            val intent = newIntentAddItem(this)
+            startActivity(intent)
         }
     }
 
@@ -54,13 +66,14 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        setupClickHandlers()
-
     }
 
-    private fun setupClickHandlers() {
-        shopListAdapter.setOnClickListener = { shopItem ->
-            Log.d("Main", "Clicked: ${shopItem.name}")
+    private fun setupClickListener() {
+        shopListAdapter.setOnClickListener = {
+            Log.d("Main", it.toString())
+            val intent = newIntentEditItem(this,it.id)
+            startActivity(intent)
+
         }
 
         shopListAdapter.setOnLongClickListener = {

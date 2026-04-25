@@ -2,8 +2,8 @@ package com.example.sum2.domain
 
 data class ShopItem(
     val name: String,
-    val enabled: Boolean,
     val count:Int,
+    val enabled: Boolean,
     var id:Int = UNDEFINED_ID
 ){
     companion object{

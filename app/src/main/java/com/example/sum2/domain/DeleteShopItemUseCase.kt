@@ -1,7 +1,7 @@
 package com.example.sum2.domain
 
-class DeleteShopItemUseCase {
+class DeleteShopItemUseCase (private val shopListRepository: ShopListRepository){
     fun deleteShopItem(shopItem: ShopItem){
-        TODO()
+        shopListRepository.deleteShopItem(shopItem)
     }
 }

@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Sum2</string>
+    <string name="Paper">Салфетки</string>
+    <string name="_1">1</string>
+    <string name="add_new_lists">Add new lists</string>
+    <string name="name">Name</string>
+    <string name="save">save</string>
+    <string name="count">Count</string>
 </resources>
